@@ -19,7 +19,8 @@ public class TaskServiceImpl implements TaskService {
     public List<Task> getTasksForStudent(String studentId) {
         List<Task> result = new ArrayList<>();
         for (Task t : tasks.values()) {
-            if (t.getAssignedTo().equals(studentId) || t.getAssignedTo().equals("ALL")) {
+            String assignedTo = t.getAssignedTo();
+            if (assignedTo != null && (assignedTo.equals(studentId) || assignedTo.equals("ALL"))) {
                 result.add(t);
             }
         }
